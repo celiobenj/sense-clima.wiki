@@ -26,6 +26,8 @@ O SenseClima foi construído sobre uma base de hardware escolhida com cuidado, p
 
 <div align="center">
 <img width="500" alt="Diagrama de Bloco da Arquitetura de Hardware do SenseClima" src="https://github.com/user-attachments/assets/d205dc75-bafe-4370-b5d9-da812c892788" />
+
+<img width="500" alt="Diagrama de Conexão Física do Sensor DHT22" src="https://github.com/user-attachments/assets/ef588e34-8d55-4438-8b79-5696f789efc1" />
 </div>
 
 ## **2.2. Arquitetura de Software**
@@ -74,10 +76,6 @@ Cada módulo de software é como uma peça de um quebra-cabeça que, juntas, faz
 ## **3.1. Módulo do Sensor DHT22 (`HT_DHT22.h` / `HT_DHT22.c`)**
 
 Este módulo é a ponte entre o software e o sensor DHT22. Ele cuida de configurar o pino GPIO para a comunicação e de todo o processo de ler os dados. A função `DHT22_Read` gerencia a comunicação com o sensor, mede os pulsos elétricos para entender os dados de temperatura e umidade e ainda verifica se os dados vieram corretos usando um checksum. Se a leitura for inválida, o sistema pode enviar `"NaN"` via MQTT para avisar que não há dados válidos.
-
-<div align="center">
-<img width="500" alt="Diagrama de Conexão Física do Sensor DHT22" src="" />
-</div>
 
 ## **3.2. Módulo API GPIO (`HT_GPIO_Api.h` / `HT_GPIO_Api.c`)**
 
