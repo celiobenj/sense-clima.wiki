@@ -1,5 +1,3 @@
-# Relatório de Projeto: SenseClima
-
 ## Resumo
 
 Este relatório apresenta o desenvolvimento do SenseClima, um sistema embarcado criado para monitorar o ambiente. O foco foi na coleta periódica de temperatura e umidade usando o sensor DHT22 e no envio dessas informações para um servidor remoto via MQTT. O projeto usa o microcontrolador iMCP HTNB32L, que tem conectividade NB-IoT embutida. Como o dispositivo é alimentado por bateria, demos bastante atenção a estratégias de baixo consumo para aumentar sua duração. A forma como o hardware e o software foram construídos é modular, o que facilita tanto a manutenção quanto futuras expansões. Aqui, detalhamos a arquitetura do sistema e os módulos de software.
