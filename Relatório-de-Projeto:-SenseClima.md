@@ -24,8 +24,9 @@ O SenseClima foi construído sobre uma base de hardware escolhida com cuidado, p
 
 * **A Energia do Sistema (Sistema de Alimentação):** Para que o SenseClima funcione de forma autônoma, ele é alimentado por uma **bateria recarregável** (como uma Li-Ion de 3.7 V). Todos esses componentes são montados em uma **placa de circuito impresso (PCB) personalizada**. Essa placa tem um conector para a bateria e, se possível, um circuito para recarregá-la. É muito importante que a serigrafia (os desenhos na placa) dos pinos e sinais seja clara para facilitar a montagem e os testes.
 
-![Diagrama de Bloco da Arquitetura de Hardware do SenseClima](placeholder_link_to_image_system_block_diagram)
-[Image 1]
+<div align="center">
+<img width="500" alt="Diagrama de Bloco da Arquitetura de Hardware do SenseClima" src="https://github.com/user-attachments/assets/d205dc75-bafe-4370-b5d9-da812c892788" />
+</div>
 
 ### **2.2. Arquitetura de Software**
 
@@ -74,8 +75,9 @@ Cada módulo de software é como uma peça de um quebra-cabeça que, juntas, faz
 
 Este módulo é a ponte entre o software e o sensor DHT22. Ele cuida de configurar o pino GPIO para a comunicação e de todo o processo de ler os dados. A função `DHT22_Read` gerencia a comunicação com o sensor, mede os pulsos elétricos para entender os dados de temperatura e umidade e ainda verifica se os dados vieram corretos usando um checksum. Se a leitura for inválida, o sistema pode enviar `"NaN"` via MQTT para avisar que não há dados válidos.
 
-![Diagrama de Conexão Física do Sensor DHT22](placeholder_link_to_image_dht22_physical_connection)
-[Image 3]
+<div align="center">
+<img width="500" alt="Diagrama de Conexão Física do Sensor DHT22" src="" />
+</div>
 
 ### **3.2. Módulo API GPIO (`HT_GPIO_Api.h` / `HT_GPIO_Api.c`)**
 
@@ -104,9 +106,6 @@ Este módulo é o coração do firmware, orquestrando todas as operações do di
 * **Controle Remoto de Intervalos:** O dispositivo pode receber comandos via MQTT para ajustar a frequência das leituras e envios de dados. A função `interval_manager` é responsável por processar esses comandos.
 * **Otimização de Energia:** Para maximizar a duração da bateria, o SenseClima utiliza um modo de sono profundo (`sleepWithMode`). Após cada ciclo de coleta e envio de dados, o dispositivo entra nesse estado de baixo consumo e é "acordado" por um temporizador interno (RTC) no momento certo para o próximo ciclo. A conversão de tempos para milissegundos é feita de forma precisa.
 
-![Fluxo Operacional Detalhado do Firmware SenseClima](placeholder_link_to_image_detailed_firmware_flow)
-[Image 5]
-
 ### **3.6. Módulo do Ponto de Entrada da Aplicação Principal (`main.h` / `main.c`)**
 
 Este módulo é o ponto de partida e a parte que coordena as tarefas de alto nível de todo o firmware do SenseClima. Suas responsabilidades incluem:
@@ -122,6 +121,3 @@ Este arquivo de cabeçalho é central para as configurações detalhadas de hard
 * Os modos de operação (como polling, DMA ou interrupção) para as portas de comunicação serial (UART).
 * As configurações para interfaces como I2C e SPI.
 * Os mapeamentos de pinos (Pad IDs) e suas funções alternativas para GPIOs, o que oferece uma descrição completa de como os pinos da placa estão organizados.
-
-![Esquema de Pinagem da Placa HTNB32L-XXX](placeholder_link_to_image_pinout_diagram)
-[Image 6]
