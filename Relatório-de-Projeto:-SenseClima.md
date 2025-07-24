@@ -1,16 +1,16 @@
-## Resumo
+# Resumo
 
 Este relatório apresenta o desenvolvimento do SenseClima, um sistema embarcado criado para monitorar o ambiente. O foco foi na coleta periódica de temperatura e umidade usando o sensor DHT22 e no envio dessas informações para um servidor remoto via MQTT. O projeto usa o microcontrolador iMCP HTNB32L, que tem conectividade NB-IoT embutida. Como o dispositivo é alimentado por bateria, demos bastante atenção a estratégias de baixo consumo para aumentar sua duração. A forma como o hardware e o software foram construídos é modular, o que facilita tanto a manutenção quanto futuras expansões. Aqui, detalhamos a arquitetura do sistema e os módulos de software.
 
-## 1. Introdução
+# 1. Introdução
 
 Com a necessidade cada vez maior de soluções de monitoramento de condições ambientes que sejam autônomas e acessíveis, o desenvolvimento de sistemas embarcados eficientes e conectados se tornou essencial. O projeto SenseClima nasceu justamente para atender a essa demanda. Nossa proposta é um dispositivo que coleta e transmite dados climáticos de forma contínua e econômica em termos de energia. Nosso principal objetivo foi criar um sistema robusto, ideal para cenários de Internet das Coisas (IoT), onde a bateria de longa duração e a comunicação confiável são fundamentais.
 
 Neste documento, vamos detalhar a fundo o sistema SenseClima. Abordaremos os componentes de hardware que utilizamos e como eles se integram, faremos uma análise detalhada dos módulos de software que foram desenvolvidos.
 
-## 2. Arquitetura do Sistema
+# 2. Arquitetura do Sistema
 
-### 2.1. Componentes de Hardware e Integração
+## 2.1. Componentes de Hardware e Integração
 
 O SenseClima foi construído sobre uma base de hardware escolhida com cuidado, pensada para ter o melhor desempenho e economizar energia.
 
@@ -26,7 +26,7 @@ O SenseClima foi construído sobre uma base de hardware escolhida com cuidado, p
 <img width="500" alt="Diagrama de Bloco da Arquitetura de Hardware do SenseClima" src="https://github.com/user-attachments/assets/d205dc75-bafe-4370-b5d9-da812c892788" />
 </div>
 
-### **2.2. Arquitetura de Software**
+## **2.2. Arquitetura de Software**
 
 O firmware do SenseClima foi desenhado com uma arquitetura modular, escrito em C e rodando sobre o FreeRTOS. Essa forma de organizar o código facilita muito dividir as responsabilidades entre as partes e usar os recursos de forma mais inteligente, o que torna o sistema mais robusto e fácil de manter.
 
@@ -65,11 +65,11 @@ Para entender a organização dos arquivos e componentes de software, podemos vi
 ```
 Essa estrutura hierárquica reflete a modularidade do firmware, onde a aplicação SenseClima interage com as camadas do SDK, que por sua vez acessam os drivers e o hardware subjacente.
 
-## 3. Implementação dos Módulos
+# 3. Implementação dos Módulos
 
 Cada módulo de software é como uma peça de um quebra-cabeça que, juntas, fazem o SenseClima funcionar. Cada um tem sua função específica para o sistema embarcado.
 
-### **3.1. Módulo do Sensor DHT22 (`HT_DHT22.h` / `HT_DHT22.c`)**
+## **3.1. Módulo do Sensor DHT22 (`HT_DHT22.h` / `HT_DHT22.c`)**
 
 Este módulo é a ponte entre o software e o sensor DHT22. Ele cuida de configurar o pino GPIO para a comunicação e de todo o processo de ler os dados. A função `DHT22_Read` gerencia a comunicação com o sensor, mede os pulsos elétricos para entender os dados de temperatura e umidade e ainda verifica se os dados vieram corretos usando um checksum. Se a leitura for inválida, o sistema pode enviar `"NaN"` via MQTT para avisar que não há dados válidos.
 
@@ -77,18 +77,18 @@ Este módulo é a ponte entre o software e o sensor DHT22. Ele cuida de configur
 <img width="500" alt="Diagrama de Conexão Física do Sensor DHT22" src="" />
 </div>
 
-### **3.2. Módulo API GPIO (`HT_GPIO_Api.h` / `HT_GPIO_Api.c`)**
+## **3.2. Módulo API GPIO (`HT_GPIO_Api.h` / `HT_GPIO_Api.c`)**
 
 Este módulo fornece um conjunto de funções básicas para interagir diretamente com os pinos de Entrada/Saída (GPIO) do microcontrolador. As principais funções permitem controlar o estado dos pinos (ligar/desligar) e ler seus níveis atuais.
 
-### **3.3. Módulo API MQTT (`HT_MQTT_Api.h` / `HT_MQTT_Api.c`)**
+## **3.3. Módulo API MQTT (`HT_MQTT_Api.h` / `HT_MQTT_Api.c`)**
 
 Este módulo é essencial para que o SenseClima se comunique com outros dispositivos e sistemas na Internet das Coisas (IoT). Ele cuida de toda a complexidade do protocolo MQTT, permitindo:
 * **Conexão ao Broker:** Estabelecer e gerenciar a conexão com o servidor MQTT. Isso inclui configurações como o endereço do servidor, a porta (com suporte a conexões seguras via TLS, se ativado), e dados de autenticação (ID do Cliente, Usuário, Senha).
 * **Publicação de Mensagens:** Enviar dados, como as leituras do sensor, para tópicos específicos no MQTT. A qualidade do serviço (QoS) pode ser ajustada para garantir a entrega da mensagem conforme a necessidade.
 * **Inscrição em Tópicos:** Permitir que o dispositivo receba mensagens de tópicos específicos. Uma função especial (callback) é ativada automaticamente quando uma nova mensagem chega, possibilitando o controle remoto ou o recebimento de informações de configuração.
 
-### **3.4. Módulo BSP Personalizado (`HT_BSP_Custom.h` / `HT_BSP_Custom.c`)**
+## **3.4. Módulo BSP Personalizado (`HT_BSP_Custom.h` / `HT_BSP_Custom.c`)**
 
 O Módulo BSP (Board Support Package) Personalizado lida com as configurações de baixo nível e personalizações específicas para a placa HTNB32L-XXX. Suas responsabilidades incluem:
 * Configurar e gerenciar o clock da comunicação serial (UART), que é vital para depuração e outras interações.
@@ -96,7 +96,7 @@ O Módulo BSP (Board Support Package) Personalizado lida com as configurações 
 * Definir pinos específicos que podem "acordar" o dispositivo de modos de baixo consumo, permitindo que ele retome a operação.
 * Carregar configurações importantes que foram salvas na memória flash, garantindo que o dispositivo inicie sempre com os parâmetros corretos.
 
-### **3.5. Módulo de Lógica da Aplicação SenseClima (`HT_SenseClima.h` / `HT_SenseClima.c`)**
+## **3.5. Módulo de Lógica da Aplicação SenseClima (`HT_SenseClima.h` / `HT_SenseClima.c`)**
 
 Este módulo é o coração do firmware, orquestrando todas as operações do dispositivo e implementando a lógica principal da aplicação. Ele é responsável por:
 * **Gerenciar a Conectividade MQTT:** Possui uma lógica interna para garantir que a conexão MQTT esteja sempre ativa, com tentativas automáticas de reconexão se houver alguma interrupção.
@@ -104,7 +104,7 @@ Este módulo é o coração do firmware, orquestrando todas as operações do di
 * **Controle Remoto de Intervalos:** O dispositivo pode receber comandos via MQTT para ajustar a frequência das leituras e envios de dados. A função `interval_manager` é responsável por processar esses comandos.
 * **Otimização de Energia:** Para maximizar a duração da bateria, o SenseClima utiliza um modo de sono profundo (`sleepWithMode`). Após cada ciclo de coleta e envio de dados, o dispositivo entra nesse estado de baixo consumo e é "acordado" por um temporizador interno (RTC) no momento certo para o próximo ciclo. A conversão de tempos para milissegundos é feita de forma precisa.
 
-### **3.6. Módulo do Ponto de Entrada da Aplicação Principal (`main.h` / `main.c`)**
+## **3.6. Módulo do Ponto de Entrada da Aplicação Principal (`main.h` / `main.c`)**
 
 Este módulo é o ponto de partida e a parte que coordena as tarefas de alto nível de todo o firmware do SenseClima. Suas responsabilidades incluem:
 * Inicializar os componentes essenciais do BSP (Board Support Package) e iniciar o sistema operacional FreeRTOS.
@@ -113,7 +113,7 @@ Este módulo é o ponto de partida e a parte que coordena as tarefas de alto ní
 * Registrar funções de "callback" para eventos importantes (URCs) que vêm do subsistema de rádio, como a prontidão do chip SIM, a qualidade do sinal da rede e o status de registro.
 * Criar e iniciar a tarefa principal da aplicação (`HT_SenseClimaTask`), que é o ponto de controle para a execução da lógica de negócios e o gerenciamento das outras tarefas da aplicação.
 
-### **3.7. Módulo de Configuração de Periféricos (`HT_Peripheral_Config.h`)**
+## **3.7. Módulo de Configuração de Periféricos (`HT_Peripheral_Config.h`)**
 
 Este arquivo de cabeçalho é central para as configurações detalhadas de hardware dos periféricos do microcontrolador. Ele é fundamental para que o firmware possa se adaptar e funcionar em diferentes variações da placa. As especificações incluem:
 * Os modos de operação (como polling, DMA ou interrupção) para as portas de comunicação serial (UART).
